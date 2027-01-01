@@ -1,4 +1,5 @@
-name: Build Pinoy Strike Apk
+
+name: Build Pinoy Strike APK
 
 on:
   workflow_dispatch:
@@ -8,15 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
-      - name: Extract game ZIP
-        run: |
-          ls -la
-          unzip -t "takbo Pinoy game.zip"
-          unzip -o "takbo Pinoy game.zip" -d extracted
 
       - uses: actions/setup-java@v4
         with:
@@ -27,13 +21,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract project
+        run: unzip -o "PinoyStrike.zip" -d extracted
+
       - name: Build APK
-        run: |
-          cd extracted
-          gradle assembleDebug
+        run: cd extracted && gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: PinoyStrike-APK
           path: extracted/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
