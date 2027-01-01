@@ -1,0 +1,2 @@
+# Pinoy-Strike-Game
+Thsjs
